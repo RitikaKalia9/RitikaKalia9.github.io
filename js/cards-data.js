@@ -558,17 +558,22 @@ window.CARDS=[
 "Django",
 "Python",
 "JavaScript",
-"Real-Time"
+"PostgreSQL",
+"Groq API"
 ],
 "desc": "Full-stack discussion platform built with Django and JavaScript, featuring nested comments, real-time updates, AI-powered content moderation, rate limiting, and a moderator dashboard.",
 "links": [
 {
 "t": "Code",
 "h": "https://github.com/RitikaKalia9/Threadline"
+},
+{
+"t": "Live Demo",
+"h": "https://threadline-ynzl.onrender.com"
 }
 ],
 "locked": false,
-"img": ""
+"img": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80&auto=format&fit=crop"
 },
 {
 "sec": "projects",
@@ -589,7 +594,7 @@ window.CARDS=[
 }
 ],
 "locked": false,
-"img": ""
+"img": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80&auto=format&fit=crop"
 },
 {
 "sec": "projects",
@@ -607,7 +612,7 @@ window.CARDS=[
 }
 ],
 "locked": false,
-"img": ""
+"img": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&q=80&auto=format&fit=crop"
 },
 {
 "sec": "projects",
