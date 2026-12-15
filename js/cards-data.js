@@ -701,22 +701,10 @@ window.CARDS=[
 (function () {
   const WEB = ['StellerCart \u2014 Full-Stack E-Commerce'];
   const SYS = ['CPU Scheduling Simulator', 'Graph Algorithm Visualizer'];
-  const DL = {
-    ann: ['Perceptron: Mini Project', 'Backpropagation: Mini Project', 'Perceptron & Backpropagation', 'Artificial Neural Networks', 'Autoencoders & VAEs'],
-    train: ['Optimization for Training Deep Neural Networks', 'Second-Order Optimization Methods', 'Regularization Explorer: Mini Project', 'Regularization Methods'],
-    cnn: ['CNNs & Deep Architectures', 'Deep CNN Architectures for Garbage Classification'],
-    rnn: ['Recurrent Networks from First Principles'],
-    apps: ['LoRA vs. Full Fine-Tuning of BERT', 'Text Generation & Semantic Search']
-  };
-  const inDL = c => Object.keys(DL).some(k => DL[k].indexOf(c.title) >= 0);
   window.GROUPS = {
     projects: [
       { id: 'web', title: 'Web Development', noun: 'project', desc: 'HTML, CSS, JavaScript and Django applications.', test: c => c.sub === 'Work' && WEB.indexOf(c.title) >= 0 },
-      { id: 'ann', title: 'Neural Network Foundations', noun: 'projects', desc: 'Perceptrons, feedforward networks, backpropagation and autoencoders, built from the ground up.', test: c => c.sub === 'Work' && DL.ann.indexOf(c.title) >= 0 },
-      { id: 'train', title: 'Training Deep Networks', noun: 'projects', desc: 'Optimizers, second-order methods and regularization: what makes deep networks trainable.', test: c => c.sub === 'Work' && DL.train.indexOf(c.title) >= 0 },
-      { id: 'cnn', title: 'Convolutional Neural Networks', noun: 'projects', desc: 'Convolution, pooling and deep CNN architectures from LeNet to ResNet.', test: c => c.sub === 'Work' && DL.cnn.indexOf(c.title) >= 0 },
-      { id: 'rnn', title: 'Recurrent Networks', noun: 'project', desc: 'Sequence modeling with RNNs, BPTT, LSTM, GRU and BiLSTM.', test: c => c.sub === 'Work' && DL.rnn.indexOf(c.title) >= 0 },
-      { id: 'apps', title: 'Applications: Vision & NLP', noun: 'projects', desc: 'Putting the fundamentals to work on real language and classification tasks.', test: c => c.sub === 'Work' && WEB.indexOf(c.title) < 0 && SYS.indexOf(c.title) < 0 && (DL.apps.indexOf(c.title) >= 0 || !inDL(c)) },
+      { id: 'dl', title: 'AI & Deep Learning', noun: 'projects', desc: 'Deep learning experiments and fundamentals.', test: c => c.sub === 'Work' && WEB.indexOf(c.title) < 0 && SYS.indexOf(c.title) < 0 },
       { id: 'sys', title: 'Computer Systems', noun: 'projects', desc: 'Algorithms, data structures, and operating systems concepts.', test: c => c.sub === 'Work' && SYS.indexOf(c.title) >= 0 },
       { id: 'wip', title: 'In Progress', noun: 'projects', desc: 'Still evolving: expect things to change.', test: c => c.sub === 'In progress' }
     ],
