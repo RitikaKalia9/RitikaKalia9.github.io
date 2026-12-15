@@ -25,8 +25,8 @@ window.CARDS=[
 "l": "Publication"
 },
 {
-"n": "429",
-"l": "Contributions · 2025"
+"n": "809",
+"l": "Contributions · Last Year"
 }
 ],
 "tags": [],
@@ -551,6 +551,151 @@ window.CARDS=[
 },
 {
 "sec": "projects",
+"sub": "Work",
+"kicker": "Django · Full-Stack · Real-Time",
+"title": "Threadline",
+"tags": [
+"Django",
+"Python",
+"JavaScript",
+"Real-Time"
+],
+"desc": "Full-stack discussion platform built with Django and JavaScript, featuring nested comments, real-time updates, AI-powered content moderation, rate limiting, and a moderator dashboard.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/Threadline"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
+"sub": "Work",
+"kicker": "Next.js · AI · Compliance",
+"title": "NIYAM-AI",
+"tags": [
+"Next.js",
+"React",
+"TypeScript",
+"Groq API"
+],
+"desc": "AI regulatory intelligence and compliance automation system. NIYAM (नियम: rules, regulations and governance) is an intelligent regulatory assistant that helps organizations navigate compliance.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/NIYAM-AI"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
+"sub": "Work",
+"kicker": "JavaScript · Web App",
+"title": "MusicBox",
+"tags": [
+"JavaScript"
+],
+"desc": "A music app built with JavaScript.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/MusicBox"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
+"sub": "Work",
+"kicker": "PyTorch · CNN · Interpretability",
+"title": "CNN Weight Initialization & Visualization",
+"tags": [
+"PyTorch",
+"Xavier / He Init",
+"Grad-CAM",
+"Integrated Gradients"
+],
+"desc": "Hands-on PyTorch CNN lab exploring LeCun, Xavier, and He weight initialization, activation stability, and model interpretability using filters, feature maps, Grad-CAM, and Integrated Gradients.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/CNN-Weight-Initialization-Visualization"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
+"sub": "Work",
+"kicker": "CrewAI · Multi-Agent · RAG",
+"title": "AI Legal Assistant: Multi-Agent RAG System",
+"tags": [
+"CrewAI",
+"RAG",
+"Multi-Agent",
+"Python"
+],
+"desc": "A multi-agent legal assistant built with CrewAI. Describe a legal problem in plain English and a pipeline of four specialised agents will classify the issue and find the applicable Indian Penal Code (IPC) provisions.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/AI-Legal-Assistant_Multi-Agent-RAG-System"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
+"sub": "Work",
+"kicker": "CrewAI · Groq · Streamlit",
+"title": "CrewAI Agents Projects",
+"tags": [
+"CrewAI",
+"Groq",
+"Streamlit",
+"Google Colab",
+"Guardrails"
+],
+"desc": "Multi-agent AI projects with CrewAI and Groq: three Colab notebooks (article writing, customer support, outreach) plus a Streamlit app with a live, game-style agent quest map showing thinking steps.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/crew_ai_agents_projects"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
+"sub": "Work",
+"kicker": "NLP · Generative AI · RAG",
+"title": "Generative AI & Large Language Models",
+"tags": [
+"Hugging Face",
+"Prompt Engineering",
+"Embeddings",
+"RAG"
+],
+"desc": "Hands-on notebooks on LLM text generation, prompt engineering, embeddings and semantic search, and RAG document Q&A, using small open Hugging Face models. No API key needed; runs free on Colab.",
+"links": [
+{
+"t": "Code",
+"h": "https://github.com/RitikaKalia9/Generative-AI-Large-Language-Models"
+}
+],
+"locked": false,
+"img": ""
+},
+{
+"sec": "projects",
 "sub": "In progress",
 "kicker": "In Progress · NLP",
 "title": "Multilingual Legal Q&A with Cross-LLM Refinement",
@@ -699,12 +844,26 @@ window.CARDS=[
    To turn a planet back into a single flat deck, delete its entry from GROUPS.
    ------------------------------------------------------------------------------------------------ */
 (function () {
-  const WEB = ['StellerCart \u2014 Full-Stack E-Commerce'];
+  const WEB = ['StellerCart \u2014 Full-Stack E-Commerce', 'Threadline', 'NIYAM-AI', 'MusicBox'];
   const SYS = ['CPU Scheduling Simulator', 'Graph Algorithm Visualizer'];
+  const DL = {
+    ann: ['Perceptron: Mini Project', 'Backpropagation: Mini Project', 'Perceptron & Backpropagation', 'Artificial Neural Networks', 'Autoencoders & VAEs'],
+    train: ['Optimization for Training Deep Neural Networks', 'Second-Order Optimization Methods', 'Regularization Explorer: Mini Project', 'Regularization Methods'],
+    cnn: ['CNNs & Deep Architectures', 'Deep CNN Architectures for Garbage Classification', 'CNN Weight Initialization & Visualization'],
+    rnn: ['Recurrent Networks from First Principles'],
+    agents: ['AI Legal Assistant: Multi-Agent RAG System', 'CrewAI Agents Projects'],
+    apps: ['LoRA vs. Full Fine-Tuning of BERT', 'Text Generation & Semantic Search', 'Generative AI & Large Language Models']
+  };
+  const inDL = c => Object.keys(DL).some(k => DL[k].indexOf(c.title) >= 0);
   window.GROUPS = {
     projects: [
       { id: 'web', title: 'Web Development', noun: 'project', desc: 'HTML, CSS, JavaScript and Django applications.', test: c => c.sub === 'Work' && WEB.indexOf(c.title) >= 0 },
-      { id: 'dl', title: 'AI & Deep Learning', noun: 'projects', desc: 'Deep learning experiments and fundamentals.', test: c => c.sub === 'Work' && WEB.indexOf(c.title) < 0 && SYS.indexOf(c.title) < 0 },
+      { id: 'ann', title: 'Neural Network Foundations', noun: 'projects', desc: 'Perceptrons, feedforward networks, backpropagation and autoencoders, built from the ground up.', test: c => c.sub === 'Work' && DL.ann.indexOf(c.title) >= 0 },
+      { id: 'train', title: 'Training Deep Networks', noun: 'projects', desc: 'Optimizers, second-order methods and regularization: what makes deep networks trainable.', test: c => c.sub === 'Work' && DL.train.indexOf(c.title) >= 0 },
+      { id: 'cnn', title: 'Convolutional Neural Networks', noun: 'projects', desc: 'Convolution, pooling and deep CNN architectures from LeNet to ResNet.', test: c => c.sub === 'Work' && DL.cnn.indexOf(c.title) >= 0 },
+      { id: 'rnn', title: 'Recurrent Networks', noun: 'project', desc: 'Sequence modeling with RNNs, BPTT, LSTM, GRU and BiLSTM.', test: c => c.sub === 'Work' && DL.rnn.indexOf(c.title) >= 0 },
+      { id: 'agents', title: 'Multi-Agent AI Systems', noun: 'projects', desc: 'Teams of specialised LLM agents that plan, retrieve and hand work to each other.', test: c => c.sub === 'Work' && DL.agents.indexOf(c.title) >= 0 },
+      { id: 'apps', title: 'Applications: Vision & NLP', noun: 'projects', desc: 'Putting the fundamentals to work on real language and classification tasks.', test: c => c.sub === 'Work' && WEB.indexOf(c.title) < 0 && SYS.indexOf(c.title) < 0 && (DL.apps.indexOf(c.title) >= 0 || !inDL(c)) },
       { id: 'sys', title: 'Computer Systems', noun: 'projects', desc: 'Algorithms, data structures, and operating systems concepts.', test: c => c.sub === 'Work' && SYS.indexOf(c.title) >= 0 },
       { id: 'wip', title: 'In Progress', noun: 'projects', desc: 'Still evolving: expect things to change.', test: c => c.sub === 'In progress' }
     ],
