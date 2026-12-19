@@ -578,27 +578,6 @@ window.CARDS=[
 {
 "sec": "projects",
 "sub": "Work",
-"kicker": "Next.js · AI · Compliance",
-"title": "NIYAM-AI",
-"tags": [
-"Next.js",
-"React",
-"TypeScript",
-"Groq API"
-],
-"desc": "AI regulatory intelligence and compliance automation system. NIYAM (नियम: rules, regulations and governance) is an intelligent regulatory assistant that helps organizations navigate compliance.",
-"links": [
-{
-"t": "Code",
-"h": "https://github.com/RitikaKalia9/NIYAM-AI"
-}
-],
-"locked": false,
-"img": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80&auto=format&fit=crop"
-},
-{
-"sec": "projects",
-"sub": "Work",
 "kicker": "JavaScript · Web App",
 "title": "MusicBox",
 "tags": [
@@ -849,7 +828,7 @@ window.CARDS=[
    To turn a planet back into a single flat deck, delete its entry from GROUPS.
    ------------------------------------------------------------------------------------------------ */
 (function () {
-  const WEB = ['StellerCart \u2014 Full-Stack E-Commerce', 'Threadline', 'NIYAM-AI', 'MusicBox'];
+  const WEB = ['StellerCart \u2014 Full-Stack E-Commerce', 'Threadline', 'MusicBox'];
   const SYS = ['CPU Scheduling Simulator', 'Graph Algorithm Visualizer'];
   const DL = {
     ann: ['Perceptron: Mini Project', 'Backpropagation: Mini Project', 'Perceptron & Backpropagation', 'Artificial Neural Networks', 'Autoencoders & VAEs'],
