@@ -1,0 +1,149 @@
+/* Launch loader v2 — Ritika's portfolio (glitter + universe theme) */
+html.is-loading,
+html.is-loading body { overflow: hidden; }
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #04020a;
+    color: #fbeedd;
+    font-family: 'Inter', sans-serif;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+#loader.ld-out { opacity: 0; visibility: hidden; pointer-events: none; }
+
+#loader canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* soft vignette like the portfolio */
+#loader::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(4, 2, 10, .55) 100%);
+}
+
+.ld-top {
+    position: absolute;
+    top: clamp(28px, 7vh, 72px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: none;
+    padding: 0 16px;
+    z-index: 2;
+    transition: opacity .45s ease;
+}
+.ld-top.ld-fade { opacity: 0; }
+/* soft dark-violet scrim behind the title so it stays readable over the pale pink clouds */
+.ld-top::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0; right: 0;
+    top: calc(-1 * clamp(28px, 7vh, 72px));
+    bottom: -2.6rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(16, 5, 38, .78) 0%, rgba(16, 5, 38, .6) 45%, rgba(16, 5, 38, 0) 100%);
+}
+
+.ld-kicker {
+    font: 500 .72rem 'JetBrains Mono', monospace;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: #22d3ee;
+    text-shadow: 0 0 14px rgba(34, 211, 238, .7);
+}
+.ld-title {
+    margin: .6rem 0 0;
+    font: italic 500 clamp(2.1rem, 6vw, 4.4rem)/1.02 'Cormorant Garamond', serif;
+    text-shadow: 0 2px 18px rgba(14, 3, 32, .95), 0 0 4px rgba(14, 3, 32, .7);
+}
+/* glittery shimmer on the accent word */
+.ld-title em {
+    background: linear-gradient(100deg, #d1a3ff 0%, #22d3ee 25%, #ffffff 40%, #d1a3ff 60%, #22d3ee 80%, #d1a3ff 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: ldShimmer 3.2s linear infinite;
+    text-shadow: none;   /* the title's dark shadow would otherwise paint over the transparent-filled gradient and dim it */
+    filter: drop-shadow(0 0 14px rgba(209, 163, 255, .55));
+}
+@keyframes ldShimmer {
+    from { background-position: 0% 0; }
+    to   { background-position: -250% 0; }
+}
+
+.ld-bottom {
+    position: absolute;
+    bottom: clamp(24px, 6vh, 56px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(380px, 78vw);
+    z-index: 2;
+    transition: opacity .5s ease, transform .5s ease;
+}
+#loader.ld-exit .ld-bottom {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+}
+.ld-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font: 500 .72rem 'JetBrains Mono', monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.ld-status { color: #fbeedd; opacity: .9; }
+.ld-pct { color: #22d3ee; min-width: 3.5ch; text-align: right; text-shadow: 0 0 10px rgba(34, 211, 238, .6); }
+.ld-bar {
+    position: relative;
+    height: 3px;
+    margin-top: .7rem;
+    background: rgba(255, 255, 255, .2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.ld-bar i {
+    position: relative;
+    display: block;
+    height: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #d1a3ff, #22d3ee);
+    box-shadow: 0 0 14px #22d3ee, 0 0 4px #d1a3ff;
+}
+/* moving sparkle sheen across the whole bar */
+.ld-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 40%;
+    left: -40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent);
+    animation: ldSheen 1.6s ease-in-out infinite;
+}
+@keyframes ldSheen {
+    from { left: -40%; }
+    to   { left: 100%; }
+}
+
+/* flash when the rocket reaches the universe */
+.ld-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .95) 0%, rgba(209, 163, 255, .7) 22%, rgba(34, 211, 238, .35) 45%, rgba(4, 2, 10, 0) 75%);
+}
