@@ -23,13 +23,25 @@
     <link rel="stylesheet" href="css/planets.css">
     <link rel="stylesheet" href="css/guide.css">
 <link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/loader.css">
 <script src="js/perf.js"></script>
 <script src="js/pip-warp.js"></script>
 <script src="js/space-fallback.js"></script>
 </head>
 
 <body>
-
+    <!-- Launch loader -->
+    <div id="loader" role="status" aria-live="polite" aria-label="Loading">
+        <canvas></canvas>
+        <div class="ld-top">
+            <div class="ld-kicker">// Launch sequence</div>
+            <h2 class="ld-title">Entering my <em>universe</em></h2>
+        </div>
+        <div class="ld-bottom">
+            <div class="ld-meta"><span class="ld-status">Igniting engines</span><span class="ld-pct">0%</span></div>
+            <div class="ld-bar"><i></i></div>
+        </div>
+    </div>
     <canvas id="webgl"></canvas>
     <div class="vignette"></div>
 
@@ -1031,6 +1043,7 @@
     </div>
 
     <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="js/loader.js"></script>
     <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
     <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
     <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/BokehShader.js"></script>
