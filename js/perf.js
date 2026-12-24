@@ -15,7 +15,7 @@
     var cores = nav.hardwareConcurrency;
     var saveData = !!(nav.connection && nav.connection.saveData);
     if (mem && mem <= 1) level = 2;
-    else if ((mem && mem <= 2) || (mobile && cores && cores <= 4) || saveData) level = 1;
+    else if ((mem && mem <= 2) || mobile || saveData) level = 1;
   } catch (e) {}
   if (forced !== null) level = forced;
 
