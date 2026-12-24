@@ -1619,6 +1619,7 @@
       if (passes.bloom) passes.bloom.enabled = false;
       if (skyGroup.children[1] !== dustLayer) skyGroup.children[1].visible = false;   // 2nd nebula layer
     }
+    if (isMobile && passes.bloom) passes.bloom.enabled = false;   // several blur passes: too heavy for phones
     const dpr = l >= 2 ? Math.min(BASE_DPR, 0.85) : Math.min(BASE_DPR, 1);
     if (dpr < renderer.getPixelRatio()) {
       renderer.setPixelRatio(dpr);
