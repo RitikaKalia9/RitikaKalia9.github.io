@@ -1650,8 +1650,11 @@
     if (median > 26) { PERF.set(appliedLevel + 1); perfT0 = now - 2500; }   // < ~38 fps -> step down, re-check after ~1.5 s
   }
 
+  let hiddenFrames = 0;
   function animate(now) {
     requestAnimationFrame(animate);
+    // phones: draw a few frames to warm up, then pause while the loader covers the scene
+    if (isMobile && document.documentElement.classList.contains('is-loading') && ++hiddenFrames > 3) return;
     // watchPerf(now || performance.now());   // runtime quality drop disabled: it removed layers + lowered resolution after a few seconds, making the scene look different
 
     const dt = Math.min(clock.getDelta(), 0.05);
