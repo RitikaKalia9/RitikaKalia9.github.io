@@ -52,13 +52,15 @@
     root.appendChild(flashEl);
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var MIN_MS = reduce ? 900 : 3600;
+    var phone = window.matchMedia('(max-width: 768px)').matches;
+    var MIN_MS = reduce ? 900 : phone ? 1500 : 3600;
+    var EXIT_SPEED = phone ? 1.6 : 1;   // phones play the lift-off faster
     var VIEW_H = 10;
     var STATUS = ['Igniting engines', 'Fuelling the universe', 'Aligning orbits', 'Clear for launch', 'Lift-off'];
 
     var renderer;
     try {
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !phone });
     } catch (e) {
         window.addEventListener('load', function () {
             root.classList.add('ld-out');
@@ -66,7 +68,7 @@
         });
         return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 2));
 
     var scene = new THREE.Scene();
     var camera = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 100);
@@ -604,7 +606,7 @@
             var si = progress >= 100 ? 4 : Math.min(3, Math.floor(progress / 26));
             if (elStatus.textContent !== STATUS[si]) elStatus.textContent = STATUS[si];
         } else {
-            exitT += dt;
+            exitT += dt * EXIT_SPEED;
             elStatus.textContent = STATUS[4];
             elBar.style.transform = 'scaleX(1)';
             if (!swapped && exitT > .25) {
