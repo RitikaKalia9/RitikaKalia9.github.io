@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fly through my universe · Ritika Kalia</title>
 <meta name="description" content="An interactive 3D portfolio: six worlds orbiting a black hole. AI/ML engineer, researcher and full-stack developer.">
-<meta name="theme-color" content="#04020a">
+<meta name="theme-color" content="#030206">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2306020f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d1a3ff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Fly through my universe · Ritika Kalia"><meta property="og:description" content="An interactive 3D portfolio: six worlds orbiting a black hole. AI/ML engineer, researcher and full-stack developer.">
 <meta property="og:url" content="https://ritikakalia9.github.io/space.html"><meta property="og:image" content="https://ritikakalia9.github.io/images/og-universe.jpg">
@@ -16,15 +16,15 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 @view-transition{navigation:auto}
-:root{--acc:#d1a3ff;--mut:#9a8fb0;--bg:#04020a}
+:root{--acc:#d1a3ff;--mut:#9a8fb0;--bg:#030206}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%;background:var(--bg);color:#ece6f5;font:15px/1.5 Inter,sans-serif;overflow:hidden}
-#webgl{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab;touch-action:none;z-index:1;background:#04020a}
+#webgl{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab;touch-action:none;z-index:1;background:#030206}
 #webgl:active{cursor:grabbing}
 .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(4,2,10,.5) 82%,rgba(4,2,10,.9) 100%)}
 nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:1rem 0;background:linear-gradient(180deg,rgba(4,2,10,.85),transparent)}
 .nav-inner{max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;color:#fff;text-decoration:none;letter-spacing:-.5px;display:flex;align-items:center;gap:.5rem}
+.logo{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.35rem;color:#fff;text-decoration:none;letter-spacing:-.5px;display:flex;align-items:center;gap:.5rem}
 .logo span{color:var(--acc)}
 .logo-mark{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 15px var(--acc);flex-shrink:0}
 .nav-links{display:flex;list-style:none;gap:2rem;align-items:center;margin:0;padding:0}
@@ -38,7 +38,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:1rem 0;background:lin
 #title{position:fixed;top:88px;left:0;right:0;text-align:center;pointer-events:none;z-index:20;opacity:0;transform:translateY(8px);transition:opacity 1s .2s,transform 1s .2s}
 #title.on{opacity:1;transform:none}
 #title .kicker{font:500 .72rem 'JetBrains Mono',monospace;color:var(--acc);letter-spacing:3px;text-transform:uppercase;margin-bottom:.6rem}
-#title h1{margin:0;font:600 clamp(1.8rem,4vw,3.2rem) 'Space Grotesk',sans-serif;letter-spacing:-1.2px;background:linear-gradient(180deg,#fff,#a999c8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#title h1{margin:0;font:600 clamp(1.8rem,4vw,3.2rem) 'Outfit',sans-serif;letter-spacing:-1.2px;background:linear-gradient(180deg,#fff,#a999c8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #title h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;-webkit-text-fill-color:var(--acc);padding-right:4px}
 #title h1,#title p{text-shadow:0 2px 24px #000}
 #title p{margin:.6rem auto 0;max-width:560px;color:var(--mut);font-size:.9rem;line-height:1.6;padding:0 1rem}
@@ -52,7 +52,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:1rem 0;background:lin
 #land.on{opacity:1;pointer-events:auto;transform:none}
 #land .lk{font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent,var(--acc));margin-bottom:.45rem;display:flex;align-items:center;gap:.5rem}
 #land .lk::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent,var(--acc));box-shadow:0 0 12px var(--accent,var(--acc))}
-#land h3{margin:0 0 .5rem;font:600 1.4rem 'Space Grotesk',sans-serif;letter-spacing:-.3px}
+#land h3{margin:0 0 .5rem;font:600 1.4rem 'Outfit',sans-serif;letter-spacing:-.3px}
 #land p{margin:0 0 1.1rem;color:var(--mut);line-height:1.6;font-size:.88rem}
 #land .btns{display:flex;gap:.5rem;flex-wrap:wrap}
 #land a,#land button{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;border-radius:99px;font:500 .82rem Inter,sans-serif;cursor:pointer;text-decoration:none;transition:all .25s}
@@ -64,8 +64,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:1rem 0;background:lin
 @media(min-width:900px){#pad{display:none}}
 @media(max-width:768px){.nav-links{display:none}#title{top:78px}#title h1{font-size:1.7rem}#title p{font-size:.8rem}#hint{font-size:.7rem;padding:.55rem 1rem;bottom:18px}#land{right:14px;bottom:14px;width:calc(100vw - 28px)}.back{top:12px;left:12px;padding:.4rem .9rem;font-size:.75rem}}
 #err{display:none;position:fixed;inset:0;z-index:99999;background:rgba(20,0,0,.96);color:#ff8080;padding:2rem;font:13px 'JetBrains Mono',monospace;overflow:auto}
-#err h2{color:#fff;margin:0 0 1rem;font-family:'Space Grotesk',sans-serif;font-size:1.1rem}
-#boot{position:fixed;inset:0;z-index:99998;background:#04020a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;color:#a99fc0;font:500 .8rem 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;transition:opacity .8s}
+#err h2{color:#fff;margin:0 0 1rem;font-family:'Outfit',sans-serif;font-size:1.1rem}
+#boot{position:fixed;inset:0;z-index:99998;background:#030206;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;color:#a99fc0;font:500 .8rem 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;transition:opacity .8s}
 #boot.done{opacity:0;pointer-events:none}
 #boot .bh{width:54px;height:54px;border-radius:50%;background:#000;box-shadow:0 0 0 3px #d1a3ff55,0 0 40px 8px #f0a08088;animation:bootpulse 1.6s ease-in-out infinite}
 @keyframes bootpulse{50%{transform:scale(1.12);box-shadow:0 0 0 3px #d1a3ffaa,0 0 60px 14px #f0a080aa}}
@@ -77,6 +77,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:1rem 0;background:lin
 <link rel="stylesheet" href="css/extras.css">
 <script src="js/pip-warp.js"></script>
 <script src="js/space-fallback.js"></script>
+<link rel="stylesheet" href="css/theme-cosmic.css">
 </head>
 <body>
 <div id="boot" role="status"><div class="bh"></div><span>Entering the universe…</span></div>
@@ -132,11 +133,11 @@ if (EMBED){
    ============================================================ */
 const WORLDS = [
   { id:'about',    name:'About',    hex:0xc9a0ff, css:'#c9a0ff', r:1500, R:100, inc: .03, tilt:.40, p:0.4,   icon:'fa-user-astronaut', type:'terran', txt:'Building intelligent solutions for a smarter tomorrow.' },
-  { id:'stack',    name:'Stack',    hex:0x22d3ee, css:'#22d3ee', r:1800, R:72,  inc:-.05, tilt:.20, p:2.87,  icon:'fa-layer-group',    type:'ocean',  txt:'Tools that turn ideas into shipped products.' },
-  { id:'research', name:'Research', hex:0x7aa2ff, css:'#7aa2ff', r:2150, R:140, inc: .06, tilt:.45, p:5.39,  icon:'fa-flask',          type:'ice',    txt:'Published research and work under peer review.' },
+  { id:'stack',    name:'Stack',    hex:0xff8fc0, css:'#ff8fc0', r:1800, R:72,  inc:-.05, tilt:.20, p:2.87,  icon:'fa-layer-group',    type:'ocean',  txt:'Tools that turn ideas into shipped products.' },
+  { id:'research', name:'Research', hex:0xe58ad8, css:'#e58ad8', r:2150, R:140, inc: .06, tilt:.45, p:5.39,  icon:'fa-flask',          type:'ice',    txt:'Published research and work under peer review.' },
   { id:'projects', name:'Work',     hex:0xf0a080, css:'#f0a080', r:2550, R:155, inc:-.03, tilt:.12, p:0.23,  icon:'fa-code',           type:'lava',   txt:'Things I\u2019ve built, grouped by what they taught me.' },
   { id:'journey',  name:'Journey',  hex:0xff8fc0, css:'#ff8fc0', r:3000, R:90,  inc: .05, tilt:.55, p:3.26,  icon:'fa-road',           type:'terran', txt:'Leadership, education, and experience.' },
-  { id:'contact',  name:'Contact',  hex:0x8ef0c4, css:'#8ef0c4', r:3500, R:120, inc:-.04, tilt:.30, p:5.82,  icon:'fa-envelope',       type:'gas',    txt:'Let\u2019s build something together.' }
+  { id:'contact',  name:'Contact',  hex:0xffd9b8, css:'#ffd9b8', r:3500, R:120, inc:-.04, tilt:.30, p:5.82,  icon:'fa-envelope',       type:'gas',    txt:'Let\u2019s build something together.' }
 ];
 WORLDS.forEach(w => { w.w = 2324 * Math.pow(w.r, -1.5); });   // Kepler: inner worlds orbit faster
 
@@ -255,7 +256,7 @@ function makeSpiralGalaxy(n, radius, arms, thick, cIn, cOut){
     transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, vertexColors:true }));
 }
 const galaxy = makeSpiralGalaxy(20000, 4500, 2, 1200, 0xffe2c8, 0x9f86ff); galaxy.position.set(-9000,-1200,-17000); galaxy.rotation.set(Math.PI*.42,0,.5); sceneBG.add(galaxy);
-const galaxy2 = makeSpiralGalaxy(10000, 2400, 2, 700, 0xffffff, 0x66ddff); galaxy2.position.set(10000,3000,-19000); galaxy2.rotation.set(-Math.PI*.35,0,-.8); sceneBG.add(galaxy2);
+const galaxy2 = makeSpiralGalaxy(10000, 2400, 2, 700, 0xffffff, 0xffb3d4); galaxy2.position.set(10000,3000,-19000); galaxy2.rotation.set(-Math.PI*.35,0,-.8); sceneBG.add(galaxy2);
 
 /* ============================================================
    THE BLACK HOLE
