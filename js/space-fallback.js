@@ -5,7 +5,7 @@
   const root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSpacePage = /space\.html/.test(location.pathname), embed = /[?&]embed=1/.test(location.search);
   let on = false, cv, cx, W, H, dpr = 1, neb, stars = [], shoots = [], mx = 0, my = 0, t0 = 0, raf = 0, last = 0;
-  const WORLDS = [['#c9a0ff', 1, .5, .55, 3.2], ['#22d3ee', 1.35, .5, -.4, 2.6], ['#7aa2ff', 1.75, .52, .9, 4.4], ['#f0a080', 2.2, .5, -.7, 5.2], ['#ff8fc0', 2.7, .48, .3, 3.4], ['#8ef0c4', 3.2, .5, -.2, 3]];   // colour, orbit, flatten, speed, size
+  const WORLDS = [['#c9a0ff', 1, .5, .55, 3.2], ['#ff8fc0', 1.35, .5, -.4, 2.6], ['#e58ad8', 1.75, .52, .9, 4.4], ['#f0a080', 2.2, .5, -.7, 5.2], ['#ff8fc0', 2.7, .48, .3, 3.4], ['#ffd9b8', 3.2, .5, -.2, 3]];   // colour, orbit, flatten, speed, size
 
   function webglOK() {
     try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; }
@@ -16,9 +16,9 @@
     neb = document.createElement('canvas'); neb.width = W * dpr * 1.2; neb.height = H * dpr * 1.2; const n = neb.getContext('2d'); n.scale(dpr * 1.2, dpr * 1.2);
     const blob = (x, y, r, c, a) => { const g = n.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c.replace('A', a)); g.addColorStop(1, c.replace('A', 0)); n.fillStyle = g; n.fillRect(0, 0, W, H); };
     const s = Math.max(W, H);
-    blob(W * .22, H * .28, s * .55, 'rgba(124,58,237,A)', .34); blob(W * .8, H * .2, s * .45, 'rgba(255,143,192,A)', .16); blob(W * .55, H * .85, s * .5, 'rgba(34,211,238,A)', .13);
-    blob(W * .1, H * .9, s * .4, 'rgba(79,70,229,A)', .22); blob(W * .9, H * .75, s * .35, 'rgba(240,160,128,A)', .10);
-    const count = Math.round(Math.min(320, W * H / 5200)); stars = Array.from({ length: count }, () => { const z = Math.random(); return { x: Math.random() * W, y: Math.random() * H, z, r: .3 + z * 1.3, tw: Math.random() * 6.283, sp: .6 + Math.random() * 1.8, c: ['#ffffff', '#e7d6ff', '#cfe8ff', '#ffe3f1'][Math.random() * 4 | 0] }; });
+    blob(W * .22, H * .28, s * .55, 'rgba(124,58,237,A)', .34); blob(W * .8, H * .2, s * .45, 'rgba(255,143,192,A)', .16); blob(W * .55, H * .85, s * .5, 'rgba(255, 143, 192,A)', .13);
+    blob(W * .1, H * .9, s * .4, 'rgba(216,70,229,A)', .22); blob(W * .9, H * .75, s * .35, 'rgba(240,128,188,A)', .10);
+    const count = Math.round(Math.min(320, W * H / 5200)); stars = Array.from({ length: count }, () => { const z = Math.random(); return { x: Math.random() * W, y: Math.random() * H, z, r: .3 + z * 1.3, tw: Math.random() * 6.283, sp: .6 + Math.random() * 1.8, c: ['#ffffff', '#fcd6ff', '#ffcfe9', '#fde3ff'][Math.random() * 4 | 0] }; });
   }
   function bhPos() { return isSpacePage ? [W * .5, H * (W < 700 ? .4 : .45)] : [W * (W < 900 ? .5 : .78), H * (W < 900 ? .72 : .6)]; }
   function blackHole(t, strength) {
@@ -45,7 +45,7 @@
   }
   function draw(now) {
     raf = requestAnimationFrame(draw); if (innerWidth < 700 && now - last < 33) return; last = now; const t = (now - t0) / 1000;
-    const bg = cx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#05030f'); bg.addColorStop(.6, '#0a0620'); bg.addColorStop(1, '#0d0726'); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+    const bg = cx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#030206'); bg.addColorStop(.6, '#0a0620'); bg.addColorStop(1, '#0d0726'); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
     const ox = reduce ? 0 : Math.sin(t * .03) * 40 - mx * 14, oy = reduce ? 0 : Math.cos(t * .025) * 26 - my * 10; cx.drawImage(neb, -W * .1 + ox, -H * .1 + oy, W * 1.2, H * 1.2);
     for (const s of stars) { const a = reduce ? .8 : .45 + .55 * Math.sin(t * s.sp + s.tw); const x = ((s.x + (reduce ? 0 : t * 2.5 * s.z) - mx * 22 * s.z) % W + W) % W, y = s.y - my * 16 * s.z; cx.globalAlpha = Math.max(.08, a) * (.4 + s.z * .6); cx.fillStyle = s.c; cx.beginPath(); cx.arc(x, y, s.r, 0, 6.283); cx.fill(); }
     cx.globalAlpha = 1;

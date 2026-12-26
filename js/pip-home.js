@@ -4,7 +4,7 @@
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, '1'); } catch (e) {} } };
   const root = document.createElement('div'); root.id = 'pip'; root.setAttribute('aria-live', 'polite');
   root.innerHTML = '<button class="pf" type="button" aria-label="Pip, your guide: show a tip"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">' +
-    '<g class="wing"><path d="M22 24C12 8 3 11 5 20c1 6 9 8 17 4z" fill="rgba(110,225,255,.5)" stroke="rgba(255,255,255,.8)" stroke-width=".8"/></g>' +
+    '<g class="wing"><path d="M22 24C12 8 3 11 5 20c1 6 9 8 17 4z" fill="rgba(255,110,188,.5)" stroke="rgba(255,255,255,.8)" stroke-width=".8"/></g>' +
     '<g class="wing r"><path d="M22 24C32 8 41 11 39 20c-1 6-9 8-17 4z" fill="rgba(255,150,215,.5)" stroke="rgba(255,255,255,.8)" stroke-width=".8"/></g>' +
     '<circle class="glow" cx="22" cy="24" r="8" fill="rgba(185,140,255,.5)"/><circle cx="22" cy="24" r="4.2" fill="#f4eeff"/></svg></button>' +
     '<div class="bub" role="status"><span class="who">Pip · your guide</span><div class="msg"></div><div class="row"><button type="button" class="hide">Hide for now</button><a class="go" href="space.html">Fly there →</a></div></div>';

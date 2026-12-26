@@ -2,11 +2,11 @@
 (function () {
   const W = [
     { ids: ['about'],                  name: 'About',    c: '#d1a3ff', k: .42, a: 20,  t: 80  },
-    { ids: ['stack'],                  name: 'Stack',    c: '#22d3ee', k: .42, a: 200, t: 80  },
-    { ids: ['research', 'under-review'], name: 'Research', c: '#7aa2ff', k: .70, a: 80,  t: 120 },
+    { ids: ['stack'],                  name: 'Stack',    c: '#ff8fc0', k: .42, a: 200, t: 80  },
+    { ids: ['research', 'under-review'], name: 'Research', c: '#e58ad8', k: .70, a: 80,  t: 120 },
     { ids: ['projects', 'in-progress'], name: 'Work',     c: '#f0a080', k: .70, a: 260, t: 120 },
     { ids: ['journey'],                name: 'Journey',  c: '#ff8fc0', k: .98, a: 150, t: 170 },
-    { ids: ['contact'],                name: 'Contact',  c: '#8ef0c4', k: .98, a: 330, t: 170 }
+    { ids: ['contact'],                name: 'Contact',  c: '#ffd9b8', k: .98, a: 330, t: 170 }
   ];
 
   // entry curtain (one continuous experience, like simone-dev.com)

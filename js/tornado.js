@@ -6,11 +6,11 @@
   // same order and ids as WORLDS in space.html
   const WORLDS = [
     { id: 'about', name: 'About', col: '#c9a0ff', txt: 'Building intelligent solutions for a smarter tomorrow.' },
-    { id: 'stack', name: 'Stack', col: '#22d3ee', txt: 'Tools that turn ideas into shipped products.' },
-    { id: 'research', name: 'Research', col: '#7aa2ff', txt: 'Published research and work under peer review.' },
+    { id: 'stack', name: 'Stack', col: '#ff8fc0', txt: 'Tools that turn ideas into shipped products.' },
+    { id: 'research', name: 'Research', col: '#e58ad8', txt: 'Published research and work under peer review.' },
     { id: 'projects', name: 'Work', col: '#f0a080', txt: 'Things I\u2019ve built, grouped by what they taught me.' },
     { id: 'journey', name: 'Journey', col: '#ff8fc0', txt: 'Leadership, education, and experience.' },
-    { id: 'contact', name: 'Contact', col: '#8ef0c4', txt: 'Let\u2019s build something together.' }
+    { id: 'contact', name: 'Contact', col: '#ffd9b8', txt: 'Let\u2019s build something together.' }
   ];
   const NW = WORLDS.length, deckOf = w => D.map((c, i) => i).filter(i => D[i].sec === WORLDS[w].id);
   const GROUP = {}; Object.keys(window.GROUPS || {}).forEach(w => window.GROUPS[w].forEach(g => GROUP[g.id] = g));

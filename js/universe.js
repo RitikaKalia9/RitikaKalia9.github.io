@@ -30,7 +30,7 @@
   }
   renderer.setPixelRatio(DPR);
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setClearColor(0x04020a, 1);
+  renderer.setClearColor(0x030206, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
@@ -157,8 +157,8 @@
   `;
 
   const skyLayers = [
-    { r: 3400, seed: 0.0, intensity: 0.62, a: 0x3b0f6b, b: 0x7c3aed, c: 0x1e3a8a, rot: 0.006 },
-    { r: 3000, seed: 13.7, intensity: 0.42, a: 0x0e7490, b: 0x22d3ee, c: 0x831843, rot: -0.009 }
+    { r: 3400, seed: 0.0, intensity: 0.62, a: 0x3b0f6b, b: 0x7c3aed, c: 0x4a1248, rot: 0.006 },
+    { r: 3000, seed: 13.7, intensity: 0.42, a: 0x8a1f5c, b: 0xff8fc0, c: 0x831843, rot: -0.009 }
   ];
 
   const skyGroup = new THREE.Group();
@@ -648,7 +648,7 @@
 
       vec3 V = normalize(cameraPosition - vWorldPos);
       float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.5);
-      lit += vec3(0.10, 0.28, 0.55) * rim * (0.25 + diff * 0.9);
+      lit += vec3(0.55, 0.10, 0.34) * rim * (0.25 + diff * 0.9);
 
       if (uHasRing > 0.5) {
         vec3 PtoCenter = vWorldPos - uRingCenter;
@@ -737,9 +737,9 @@
         uTime: { value: 0 },
         uLightDir: { value: LIGHT_DIR.clone() },
         uOcean: { value: new THREE.Color(0x071a3a) },
-        uLandLo: { value: new THREE.Color(0x1d6b52) },
+        uLandLo: { value: new THREE.Color(0x7a3a4e) },
         uLandHi: { value: new THREE.Color(0x8a7a4e) },
-        uIce: { value: new THREE.Color(0xdcecff) },
+        uIce: { value: new THREE.Color(0xfff0f5) },
         uSeed: { value: 4.2 },
         uCloudAmt: { value: 0.5 },
         uHasRing: { value: 1.0 },
@@ -770,7 +770,7 @@
   );
   gasGiant.add(ggClouds);
 
-  gasGiant.add(createAtmosphere(ggRadius * 1.13, 0x4fb8ff, 1.0));
+  gasGiant.add(createAtmosphere(ggRadius * 1.13, 0xff7ab8, 1.0));
 
   const RING_FRAG = `
     uniform float uTime;
@@ -846,9 +846,9 @@
         uTime: { value: 0 },
         uLightDir: { value: LIGHT_DIR.clone() },
         uOcean: { value: new THREE.Color(0x04283a) },
-        uLandLo: { value: new THREE.Color(0x0e7490) },
-        uLandHi: { value: new THREE.Color(0x67e8f9) },
-        uIce: { value: new THREE.Color(0xe0f7ff) },
+        uLandLo: { value: new THREE.Color(0x8a1f5c) },
+        uLandHi: { value: new THREE.Color(0xffd3e4) },
+        uIce: { value: new THREE.Color(0xfff0f5) },
         uSeed: { value: 21.5 },
         uCloudAmt: { value: 0.35 },
         uHasRing: { value: 0.0 },
@@ -864,9 +864,52 @@
   tealPlanet.position.set(-1900, 720, -3400);
   scene.add(tealPlanet);
 
-  const tealAtmo = createAtmosphere(150 * 1.18, 0x22d3ee, 0.9);
+  const tealAtmo = createAtmosphere(150 * 1.18, 0xff8fc0, 0.9);
   tealAtmo.position.copy(tealPlanet.position);
   scene.add(tealAtmo);
+
+  /* distant photo-textured planets. Each appears only if its image exists in images/.
+     Textures: Solar System Scope (CC BY 4.0). pos = x, y, z (more negative z = deeper), r = size */
+  [ // near = how far each one travels toward you over the full scroll
+    { file: '2k_jupiter.jpg', pos: [3300, 1300, -4600], r: 260, near: 1100 },           // upper right
+    { file: '2k_mars.jpg', pos: [2500, -1500, -3800], r: 140, near: 1200 },             // lower right
+    { file: '2k_venus_atmosphere.jpg', pos: [-900, 1900, -4800], r: 140, near: 900 },   // top left
+    { file: '2k_saturn.jpg', pos: [-3700, -300, -4800], r: 200, near: 1500, ring: '2k_saturn_ring_alpha.png' }, // far left
+    { file: '2k_neptune.jpg', pos: [4200, -200, -5600], r: 200, near: 2200 },           // deep right
+    { file: '2k_mercury.jpg', pos: [-2900, -2100, -4400], r: 100, near: 1700 },         // lower left
+    { file: '2k_uranus.jpg', pos: [900, -2600, -5200], r: 170, near: 2000 }             // rises from below
+  ].forEach(function (w) {
+    new THREE.TextureLoader().load('images/' + w.file, function (map) {
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(w.r, 64, 48), new THREE.ShaderMaterial({
+        uniforms: { map: { value: map }, uLight: { value: LIGHT_DIR.clone() } },
+        vertexShader: 'varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ vU = uv; vN = normalize(normalMatrix * normal);' +
+          'vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
+        fragmentShader: 'uniform sampler2D map; uniform vec3 uLight; varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){' +
+          'vec3 n = normalize(vN); float day = smoothstep(-0.15, 0.7, dot(n, normalize((viewMatrix * vec4(uLight, 0.0)).xyz)));' +
+          'vec3 col = texture2D(map, vU).rgb * (0.04 + day * 0.85);' +
+          'col = mix(col, vec3(0.06, 0.03, 0.09), 0.25);' +                       // distance haze
+          'col += vec3(0.6, 0.35, 0.8) * pow(1.0 - max(dot(n, normalize(vV)), 0.0), 3.0) * day * 0.5;' +
+          'gl_FragColor = vec4(col, 1.0); }'
+      }));
+      ball.position.set(w.pos[0], w.pos[1], w.pos[2]);
+      ball.rotation.z = 0.25;
+      scene.add(ball);
+      if (w.ring) new THREE.TextureLoader().load('images/' + w.ring, function (rm) {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(w.r * 1.3, w.r * 2.3, 128), new THREE.ShaderMaterial({
+          uniforms: { map: { value: rm }, r: { value: w.r } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+          vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+          fragmentShader: 'uniform sampler2D map; uniform float r; varying vec2 p; void main(){ vec4 c = texture2D(map, vec2((length(p) / r - 1.3), 0.5));' +
+            'gl_FragColor = vec4(c.rgb * 0.7, c.a * 0.85); }'
+        }));
+        ring.rotation.x = -1.25; ball.add(ring);
+      });
+      (function spin(t) {
+        ball.rotation.y = w.ring ? 0 : t * 0.00003;
+        ball.position.z = w.pos[2] + smoothScroll * w.near;   // comes closer as you scroll
+        requestAnimationFrame(spin);
+      })(0);
+    });
+  });
 
   const AURORA_FRAG = NOISE_GLSL + `
     uniform float uTime;
@@ -883,7 +926,7 @@
       float curtain = smoothstep(0.0, 0.7, n * 0.6 + n2 * 0.6);
       float band = smoothstep(0.0, 0.15, v) * (1.0 - smoothstep(0.55, 1.0, v));
 
-      vec3 col = mix(vec3(0.20, 0.95, 0.55), vec3(0.25, 0.55, 1.0), clamp(n2 * 0.6 + 0.5, 0.0, 1.0));
+      vec3 col = mix(vec3(0.95, 0.20, 0.60), vec3(1.00, 0.25, 0.65), clamp(n2 * 0.6 + 0.5, 0.0, 1.0));
       float a = curtain * band * uIntensity;
       gl_FragColor = vec4(col * a, a);
     }
@@ -983,7 +1026,7 @@
   const dustMat = new THREE.PointsMaterial({
     map: dustSprite,
     size: 1.7,
-    color: 0xa8c4ff,
+    color: 0xf2c4ea,
     transparent: true,
     opacity: 0.42,
     blending: THREE.AdditiveBlending,
@@ -1042,7 +1085,7 @@
           float edge = 1.0 - smoothstep(0.72, 1.0, r);
           float disk = (0.10 + arm * 0.95) * (0.45 + clump * 0.85) * fall * edge;
 
-          vec3 armCol   = mix(vec3(0.30, 0.24, 0.80), vec3(0.58, 0.34, 0.92), clamp(n * 0.7 + 0.5, 0.0, 1.0));
+          vec3 armCol   = mix(vec3(0.76, 0.24, 0.80), vec3(0.87, 0.34, 0.92), clamp(n * 0.7 + 0.5, 0.0, 1.0));
           vec3 pinkTint = vec3(0.95, 0.40, 0.72) * smoothstep(0.35, 0.85, n2 * 0.8 + 0.4) * arm * smoothstep(0.2, 0.6, r) * 0.55;
           vec3 col = armCol * disk * 1.25 + pinkTint * disk * 1.3;
 
@@ -1209,16 +1252,16 @@
 
     const head = g.createRadialGradient(64, 470, 0, 64, 470, 62);
     head.addColorStop(0.00, 'rgba(255,255,255,1)');
-    head.addColorStop(0.35, 'rgba(205,228,255,0.65)');
-    head.addColorStop(1.00, 'rgba(150,195,255,0)');
+    head.addColorStop(0.35, 'rgba(255,205,232,0.65)');
+    head.addColorStop(1.00, 'rgba(255,150,207,0)');
     g.fillStyle = head;
     g.fillRect(0, 0, 128, 512);
 
     const trail = g.createLinearGradient(0, 512, 0, 0);
     trail.addColorStop(0.00, 'rgba(255,255,255,0.95)');
-    trail.addColorStop(0.12, 'rgba(196,220,255,0.60)');
-    trail.addColorStop(0.45, 'rgba(150,190,255,0.20)');
-    trail.addColorStop(1.00, 'rgba(120,160,255,0.00)');
+    trail.addColorStop(0.12, 'rgba(255,196,228,0.60)');
+    trail.addColorStop(0.45, 'rgba(255,150,207,0.20)');
+    trail.addColorStop(1.00, 'rgba(255,120,193,0.00)');
     g.globalCompositeOperation = 'lighter';
     g.fillStyle = trail;
     g.fillRect(46, 0, 36, 512);
@@ -1240,7 +1283,7 @@
   const meteorGeo = new THREE.PlaneGeometry(1, 1);
   meteorGeo.translate(0, 0.5, 0);
 
-  const meteorTints = [0xffffff, 0xbfd8ff, 0xffe0b8];
+  const meteorTints = [0xffffff, 0xffdcea, 0xffe0b8];
   const meteors = [];
   let spawnTimer = 1.0;
   const MAX_METEORS = lite ? 3 : 6;
@@ -1374,9 +1417,9 @@
 
     // emission-nebula palette: mostly violet/blue, some H-alpha magenta, a little teal + warm
     const palette = [
-      0x6d3fd6, 0x5b3bc4, 0x3b4fd1, 0x2a44a8,      // violet / blue
+      0x6d3fd6, 0x5b3bc4, 0x9d2f8f, 0x6e1f6a,      // violet / blue
       0xb02fa8, 0xd0407f,                           // magenta / pink (H-alpha)
-      0x1ea7b8,                                      // teal (OIII)
+      0xb83280,                                      // teal (OIII)
       0xd97a4a                                       // warm dust glow
     ];
     const pick = () => {

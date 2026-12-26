@@ -3,7 +3,7 @@
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer:fine)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const COLS = ['#ffffff', '#e7d6ff', '#d1a3ff', '#9fe6ff', '#22d3ee', '#ff9fd0'];
+  const COLS = ['#ffffff', '#fcd6ff', '#f8a3ff', '#ff9fd3', '#f68fff', '#f79fff'];
   const isSpace = /space\.html/.test(location.pathname), embed = /[?&]embed=1/.test(location.search);
 
   /* ---------- 1. Pip follows the cursor (desktop only) ---------- */

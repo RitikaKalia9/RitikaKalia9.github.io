@@ -11,7 +11,7 @@
   const TINTS = { about: [201, 160, 255], stack: [34, 211, 238], research: [122, 162, 255], 'under-review': [122, 162, 255], projects: [240, 160, 128], 'in-progress': [240, 160, 128], journey: [255, 143, 192], contact: [142, 240, 196] }, VIOLET = [122, 69, 220];
   let tint = VIOLET, pal = null, streaks = [];
   const hex = c => '#' + c.map(v => (v | 0).toString(16).padStart(2, '0')).join(''), mix = (c, k) => c.map(v => v * k);
-  const STARS = ['#ffffff', '#e7d6ff', '#d1a3ff', '#9fe6ff', '#22d3ee', '#ff9fd0', '#c9a0ff'];   // starlight palette taken from the universe: lavender, cyan, pink, white
+  const STARS = ['#ffffff', '#fcd6ff', '#f8a3ff', '#ff9fd3', '#f68fff', '#f79fff', '#f7a0ff'];   // starlight palette taken from the universe: lavender, cyan, pink, white
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease3 = t => t * t * t, eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out3 = t => 1 - Math.pow(1 - t, 3), smooth = (a, b, t) => { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function ensure() { if (cv) return; cv = document.createElement('canvas'); cv.id = 'pipwarp'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); cx = cv.getContext('2d'); size(); addEventListener('resize', size); }
@@ -39,12 +39,12 @@
     const g = cx.createRadialGradient(x, y, 0, x, y, s * 1.5); g.addColorStop(0, 'rgba(245,240,255,1)'); g.addColorStop(.25, 'rgba(185,140,255,.85)'); g.addColorStop(1, 'rgba(90,60,230,0)');
     cx.globalCompositeOperation = 'lighter'; cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, s * 1.5, 0, 6.283); cx.fill();
     const flap = .55 + .35 * Math.sin(t * 38);
-    for (const d of [-1, 1]) { cx.save(); cx.translate(x, y); cx.rotate(d * (.35 + flap)); cx.fillStyle = d < 0 ? 'rgba(110,225,255,.55)' : 'rgba(255,150,215,.55)'; cx.beginPath(); cx.ellipse(d * s * .75, -s * .25, s * .75, s * .38, 0, 0, 6.283); cx.fill(); cx.restore(); }
+    for (const d of [-1, 1]) { cx.save(); cx.translate(x, y); cx.rotate(d * (.35 + flap)); cx.fillStyle = d < 0 ? 'rgba(255,110,188,.55)' : 'rgba(247,150,255,.55)'; cx.beginPath(); cx.ellipse(d * s * .75, -s * .25, s * .75, s * .38, 0, 0, 6.283); cx.fill(); cx.restore(); }
     cx.fillStyle = '#f6f1ff'; cx.beginPath(); cx.arc(x, y, s * .26, 0, 6.283); cx.fill(); cx.globalCompositeOperation = 'source-over';
   }
   function coverLayer(alpha) {
     const hy = Math.hypot(W, H) / 2, g = cx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, hy);
-    g.addColorStop(0, hex(mix(tint, .95))); g.addColorStop(.4, hex(mix(tint, .36))); g.addColorStop(1, '#070213');
+    g.addColorStop(0, '#1d0a1a'); g.addColorStop(.5, '#0b0410'); g.addColorStop(1, '#030206');
     cx.globalAlpha = alpha; cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.globalAlpha = 1;
   }
 
@@ -59,21 +59,39 @@
     }
     cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
   }
-  /* phase 1: Pip swoops in and the screen fills with violet nebula */
+  /* phase 1: the time wheel. A ring of dots revolves faster and faster, throwing sparks in a spoked pattern, with the name inside */
   function fill(sx, sy, done) {
-    const T = 950, t0 = performance.now(), hy = Math.hypot(W, H), cxp = W / 2, cyp = H / 2, ctlx = (sx + cxp) / 2, ctly = Math.min(sy, cyp) - H * .3;
-    let last = t0, px = sx, py = sy;
+    const T = 2100, t0 = performance.now(), cxp = W / 2, cyp = H / 2, R = Math.min(W, H) * .27;
+    const N = W < 700 ? 3500 : 9000, gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+    const dots = Array.from({ length: N }, () => ({ a: Math.random() * 6.283, o: gauss() * (Math.random() < .12 ? 2.6 : 1), s: Math.random() < .03 ? 2.6 : .7 + Math.random() * .9, k: Math.random(), wisp: Math.random() < .14, white: Math.random() < .2 }));
+    streaks = [];
     (function f(now) {
-      const dt = Math.min((now - last) / 1000, .05); last = now; const p = clamp((now - t0) / T, 0, 1), e = ease3(p);
-      const u = eio(p), x = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * ctlx + u * u * cxp, y = (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * ctly + u * u * cyp;
-      const vx = (x - px) / Math.max(dt, .001), vy = (y - py) / Math.max(dt, .001); px = x; py = y;
-      const s = 18 + hy * .55 * Math.pow(smooth(.1, 1, p), 2.4);
-      cx.clearRect(0, 0, W, H);
-      coverLayer(smooth(.45, .92, p)); drawStreaks(p, 1);
-      emit(x, y, -vx * .12, -vy * .12, Math.ceil(dt * (320 + 380 * p)), 60 + 160 * p, p > .5);
-      if (p > .5) emit(Math.random() * W, Math.random() * H, 0, -18, Math.ceil(dt * 220 * p), 24, false);
-      drawParts(dt);
-      if (p < .96) drawPip(x, y, s, (now - t0) / 1000);
+      const p = clamp((now - t0) / T, 0, 1), spin = 1.2 * p + 14 * p * p * p, burst = smooth(.55, 1, p), appear = smooth(0, .22, p);
+      cx.clearRect(0, 0, W, H); coverLayer(smooth(0, .25, p));
+      cx.globalCompositeOperation = 'lighter';
+      const glow = cx.createLinearGradient(cxp - R, 0, cxp + R, 0);               // orange on the left, pink to violet on the right
+      glow.addColorStop(0, '#ff9a1f'); glow.addColorStop(.55, '#ff4f8b'); glow.addColorStop(1, '#d94bff');
+      cx.strokeStyle = glow;
+      [[.42, .035], [.22, .07], [.07, .16]].forEach(([w, a]) => { cx.globalAlpha = a * appear * (1 - burst * .6); cx.lineWidth = R * w; cx.beginPath(); cx.ellipse(cxp, cyp, R * .9, R * 1.08, 0, 0, 6.283); cx.stroke(); });
+      for (const d of dots) {
+        let a = d.a + spin * (1.25 - .25 * d.o), r = R * (1 + d.o * .2);
+        const c = Math.cos(a), spoke = Math.pow(Math.abs(Math.cos(d.a * 6)), 8);
+        if (d.wisp) { const flare = d.k * Math.max(0, -c); r += R * flare * .75; a -= flare * .9; }   // flames peeling off the left side
+        r += burst * burst * R * (.15 + 2.6 * spoke) * d.k;
+        const ca = Math.cos(a), x = cxp + ca * r * .9, y = cyp + Math.sin(a) * r * 1.08;
+        cx.fillStyle = d.white ? '#fff1e8' : ca < -.35 ? '#ffaa33' : ca < .25 ? '#ff6f7d' : '#ff4fc0';
+        cx.globalAlpha = appear * clamp(1 - Math.abs(d.o) * .45, .12, 1) * (.65 + .35 * Math.sin(d.k * 90 + now * .012)) * (1 - .5 * burst * d.k);
+        cx.fillRect(x, y, d.s, d.s);
+      }
+      for (let ring = 0; ring < 2; ring++) {                                      // counter-turning tick marks
+        const n = ring ? 60 : 12, rr = R * (ring ? 1.34 : .72), turn = spin * (ring ? -.45 : .7);
+        cx.globalAlpha = .5 * smooth(.05, .35, p) * (1 - burst * .7); cx.strokeStyle = '#ffd9e8'; cx.lineWidth = ring ? 1 : 2;
+        for (let k = 0; k < n; k++) { const a = k / n * 6.283 + turn, len = ring && k % 5 ? 5 : 12; cx.beginPath(); cx.moveTo(cxp + Math.cos(a) * rr, cyp + Math.sin(a) * rr); cx.lineTo(cxp + Math.cos(a) * (rr + len), cyp + Math.sin(a) * (rr + len)); cx.stroke(); }
+      }
+      cx.globalCompositeOperation = 'source-over';
+      cx.globalAlpha = smooth(.2, .5, p) * (1 - smooth(.88, 1, p)); cx.fillStyle = '#fff';
+      cx.font = '600 ' + Math.round(R * .17) + 'px Cinzel, Georgia, serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.shadowColor = '#ff8fc0'; cx.shadowBlur = 24; cx.fillText('RITIKA KALIA', cxp, cyp); cx.shadowBlur = 0; cx.globalAlpha = 1;
       if (p < 1) requestAnimationFrame(f); else done();
     })(t0);
   }
