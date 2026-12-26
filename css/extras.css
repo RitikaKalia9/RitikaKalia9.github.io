@@ -19,9 +19,9 @@
 .pipm-x:hover,.pipm-x:focus-visible{color:#fff;background:rgba(255,255,255,.08);outline:none}
 .pipm-eye{font:500 .66rem 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#d1a3ff;margin-bottom:.8rem}
 .pipm-say{display:flex;gap:.55rem;align-items:center;margin-bottom:.9rem;color:#fff;font-weight:500}
-.pipm-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#f4eeff;box-shadow:0 0 10px #b98cff,0 0 20px #22d3ee}
+.pipm-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#f4eeff;box-shadow:0 0 10px #b98cff,0 0 20px #ff8fc0}
 .pipm-kick{font:500 .68rem 'JetBrains Mono',monospace;color:#f0a080;letter-spacing:1px;text-transform:uppercase}
-.pipm h3{margin:.2rem 0 .5rem;font:600 1.45rem/1.25 'Space Grotesk',sans-serif;color:#fff;letter-spacing:-.3px}
+.pipm h3{margin:.2rem 0 .5rem;font:600 1.45rem/1.25 'Outfit',sans-serif;color:#fff;letter-spacing:-.3px}
 .pipm h4{margin:0 0 .4rem;font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:#d1a3ff}
 .pipm p{margin:.2rem 0 .8rem;color:#b9aed0}.pipm-lead{color:#e6def5!important}
 .pipm-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .9rem}.pipm-tags i{font-style:normal;font-size:.7rem;padding:.2rem .6rem;border-radius:99px;border:1px solid rgba(255,255,255,.15);color:#cfc5e6}

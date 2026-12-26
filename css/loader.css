@@ -6,9 +6,9 @@ html.is-loading body { overflow: hidden; }
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: #04020a;
+    background: #030206;
     color: #fbeedd;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Outfit', sans-serif;
     transition: opacity 1s ease, visibility 1s ease;
 }
 #loader.ld-out { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -58,8 +58,8 @@ html.is-loading body { overflow: hidden; }
     font: 500 .72rem 'JetBrains Mono', monospace;
     letter-spacing: .32em;
     text-transform: uppercase;
-    color: #22d3ee;
-    text-shadow: 0 0 14px rgba(34, 211, 238, .7);
+    color: #ff8fc0;
+    text-shadow: 0 0 14px rgba(255, 143, 192, .7);
 }
 .ld-title {
     margin: .6rem 0 0;
@@ -68,7 +68,7 @@ html.is-loading body { overflow: hidden; }
 }
 /* glittery shimmer on the accent word */
 .ld-title em {
-    background: linear-gradient(100deg, #d1a3ff 0%, #22d3ee 25%, #ffffff 40%, #d1a3ff 60%, #22d3ee 80%, #d1a3ff 100%);
+    background: linear-gradient(100deg, #d1a3ff 0%, #ff8fc0 25%, #ffffff 40%, #d1a3ff 60%, #ff8fc0 80%, #d1a3ff 100%);
     background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -105,7 +105,7 @@ html.is-loading body { overflow: hidden; }
     text-transform: uppercase;
 }
 .ld-status { color: #fbeedd; opacity: .9; }
-.ld-pct { color: #22d3ee; min-width: 3.5ch; text-align: right; text-shadow: 0 0 10px rgba(34, 211, 238, .6); }
+.ld-pct { color: #ff8fc0; min-width: 3.5ch; text-align: right; text-shadow: 0 0 10px rgba(255, 143, 192, .6); }
 .ld-bar {
     position: relative;
     height: 3px;
@@ -120,8 +120,8 @@ html.is-loading body { overflow: hidden; }
     height: 100%;
     transform-origin: left;
     transform: scaleX(0);
-    background: linear-gradient(90deg, #d1a3ff, #22d3ee);
-    box-shadow: 0 0 14px #22d3ee, 0 0 4px #d1a3ff;
+    background: linear-gradient(90deg, #d1a3ff, #ff8fc0);
+    box-shadow: 0 0 14px #ff8fc0, 0 0 4px #d1a3ff;
 }
 /* moving sparkle sheen across the whole bar */
 .ld-bar::after {
@@ -145,5 +145,5 @@ html.is-loading body { overflow: hidden; }
     z-index: 3;
     opacity: 0;
     pointer-events: none;
-    background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .95) 0%, rgba(209, 163, 255, .7) 22%, rgba(34, 211, 238, .35) 45%, rgba(4, 2, 10, 0) 75%);
+    background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .95) 0%, rgba(209, 163, 255, .7) 22%, rgba(255, 143, 192, .35) 45%, rgba(4, 2, 10, 0) 75%);
 }

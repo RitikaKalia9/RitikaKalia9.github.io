@@ -1,0 +1,45 @@
+/* Optional cosmic theme. Delete its <link> line in index.html to switch it off. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap');
+
+body { font-family: 'Outfit', 'Outfit', sans-serif; font-size: 1.08rem; }
+.section-title, .contact-title, .ld-title { font-family: 'Cinzel', sans-serif; letter-spacing: .02em; }
+.section-title em, .contact-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, #e58ad8, #d1a3ff, #ff8fc0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* glass cards with a neon edge on hover */
+.pub-card, .stack-card, .bento-item, .timeline-item {
+  background: rgba(20, 14, 45, .45);
+  border: 1px solid rgba(160, 140, 255, .22);
+  border-radius: 18px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: border-color .3s, box-shadow .3s;
+}
+.timeline-item { padding-left: 1.2rem; padding-right: 1.2rem; }
+.pub-card:hover, .stack-card:hover, .bento-item:hover, .timeline-item:hover {
+  border-color: #d1a3ff;
+  box-shadow: 0 0 24px rgba(160, 110, 255, .35), inset 0 0 20px rgba(229, 138, 216, .08);
+}
+
+/* cinema finish: dark edges over every page */
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9000;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6) 100%)}
+.section-title em,.contact-title em{background-image:linear-gradient(90deg,#fff1e8,#ff8fc0,#d1a3ff)}
+.pub-card,.stack-card,.bento-item,.timeline-item{background:rgba(14,6,14,.55);border-color:rgba(255,143,192,.2)}
+.pub-card:hover,.stack-card:hover,.bento-item:hover,.timeline-item:hover{border-color:#ff8fc0;box-shadow:0 0 24px rgba(255,120,185,.3)}
+
+/* same fine starfield on every page */
+html::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:8999;opacity:.5;
+  background-image:radial-gradient(1px 1px at 253px 111px,#ffd9e8,transparent),radial-gradient(1px 1px at 344px 223px,#e6d3ff,transparent),radial-gradient(1px 1px at 154px 215px,#e6d3ff,transparent),radial-gradient(1.6px 1.6px at 197px 293px,#ffd9e8,transparent),radial-gradient(1px 1px at 273px 299px,#ffd9e8,transparent),radial-gradient(1px 1px at 299px 118px,#ffd9e8,transparent),radial-gradient(1.6px 1.6px at 349px 14px,#ffd9e8,transparent),radial-gradient(1px 1px at 310px 343px,#e6d3ff,transparent),radial-gradient(1px 1px at 83px 357px,#ffd9e8,transparent),radial-gradient(1px 1px at 277px 292px,#e6d3ff,transparent),radial-gradient(1.6px 1.6px at 53px 365px,#e6d3ff,transparent),radial-gradient(1.6px 1.6px at 108px 324px,#e6d3ff,transparent),radial-gradient(1.6px 1.6px at 136px 145px,#fff,transparent),radial-gradient(1px 1px at 32px 246px,#e6d3ff,transparent),radial-gradient(1px 1px at 247px 45px,#ffd9e8,transparent),radial-gradient(1px 1px at 409px 34px,#ffd9e8,transparent),radial-gradient(1.6px 1.6px at 77px 10px,#ffd9e8,transparent),radial-gradient(1px 1px at 218px 393px,#ffd9e8,transparent),radial-gradient(1px 1px at 60px 22px,#e6d3ff,transparent),radial-gradient(1px 1px at 314px 389px,#fff,transparent),radial-gradient(1px 1px at 193px 367px,#e6d3ff,transparent),radial-gradient(1px 1px at 169px 282px,#ffd9e8,transparent),radial-gradient(1px 1px at 258px 120px,#fff,transparent),radial-gradient(1px 1px at 158px 3px,#fff,transparent),radial-gradient(1.6px 1.6px at 55px 307px,#e6d3ff,transparent),radial-gradient(1.6px 1.6px at 16px 101px,#ffd9e8,transparent),radial-gradient(1.6px 1.6px at 149px 312px,#ffd9e8,transparent),radial-gradient(1.6px 1.6px at 79px 353px,#fff,transparent),radial-gradient(1.6px 1.6px at 173px 160px,#ffd9e8,transparent),radial-gradient(1px 1px at 70px 193px,#ffd9e8,transparent),radial-gradient(1px 1px at 235px 266px,#ffd9e8,transparent),radial-gradient(1px 1px at 329px 304px,#e6d3ff,transparent),radial-gradient(1px 1px at 286px 52px,#e6d3ff,transparent),radial-gradient(1px 1px at 415px 259px,#ffd9e8,transparent);background-size:420px 420px}
+
+/* cinematic type: Cinzel for titles, Outfit for reading */
+body, button, input, textarea { font-family: 'Outfit', system-ui, sans-serif !important; }
+h1, h2, h3, .section-title, .contact-title, .ld-title, .section-title em, .contact-title em {
+  font-family: 'Cinzel', Georgia, serif !important; font-weight: 600; letter-spacing: .04em; font-style: normal;
+}
+
+/* timeline cards: breathing room, dot level with the date */
+.timeline-item{padding:1.3rem 1.5rem;margin-bottom:1.4rem}
+.timeline-item::before{top:1.55rem}
